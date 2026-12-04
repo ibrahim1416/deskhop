@@ -180,11 +180,10 @@ void handle_keyboard_descriptor_values(report_val_t *src, report_val_t *dst, hid
 }
 
 void handle_buttons(report_val_t *src, report_val_t *dst, hid_interface_t *iface) {
-    /* Constant is normally used for padding with mouse buttons, aggregate to simplify things */
-    if (src->item_type == CONSTANT) {
-        iface->mouse.buttons.size += src->size;
+    /* Constants are padding and must be ignored. Their content is not guaranteed to be zero,
+       e.g. QMK extended mouse reports carry boot protocol X/Y right after the buttons. */
+    if (src->item_type == CONSTANT)
         return;
-    }
 
     iface->mouse.buttons = *src;
 
